@@ -1,0 +1,53 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+
+  <Package
+      Name="Deployment Data Tool"
+      Manufacturer="SWE40006 Student"
+      Version="1.0.0"
+      UpgradeCode="C9479518-498A-40F8-B06A-EED68EB47BC8"
+      Scope="perMachine">
+
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLFOLDER" Name="DeploymentDataTool">
+
+        <Component Id="MainExe">
+          <File Source="$(PublishDir)\DeploymentDataTool.exe" KeyPath="yes" />
+        </Component>
+
+        <Component Id="MainDll">
+          <File Source="$(PublishDir)\DeploymentDataTool.dll" KeyPath="yes" />
+        </Component>
+
+        <Component Id="DepsJson">
+          <File Source="$(PublishDir)\DeploymentDataTool.deps.json" KeyPath="yes" />
+        </Component>
+
+        <Component Id="RuntimeConfig">
+          <File Source="$(PublishDir)\DeploymentDataTool.runtimeconfig.json" KeyPath="yes" />
+        </Component>
+
+        <Component Id="NewtonsoftDll">
+          <File Source="$(PublishDir)\Newtonsoft.Json.dll" KeyPath="yes" />
+        </Component>
+
+        <Component Id="CsvHelperDll">
+          <File Source="$(PublishDir)\CsvHelper.dll" KeyPath="yes" />
+        </Component>
+
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="MainFeature" Title="Deployment Data Tool">
+      <ComponentRef Id="MainExe" />
+      <ComponentRef Id="MainDll" />
+      <ComponentRef Id="DepsJson" />
+      <ComponentRef Id="RuntimeConfig" />
+      <ComponentRef Id="NewtonsoftDll" />
+      <ComponentRef Id="CsvHelperDll" />
+    </Feature>
+
+  </Package>
+
+</Wix>
